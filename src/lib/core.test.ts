@@ -62,7 +62,8 @@ describe('data contoh', () => {
   it('valid dan punya harga yang bisa dibandingkan', () => {
     const sample = makeSample('2026-03-01')
     expect(sanitizeNotes(sample)).toEqual(sample)
-    expect(priceIndex(sample).get('minyak goreng|L')!.stores).toHaveLength(3)
+    expect(sample).toHaveLength(30)
+    expect([...priceIndex(sample).values()].filter((g) => g.stores.length > 1).length).toBeGreaterThan(15)
   })
 })
 
