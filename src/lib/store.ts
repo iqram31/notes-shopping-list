@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { makeBackup, sanitizeNotes, type Note } from './core'
 import { today } from './format'
+import { isSample, makeSample } from './sample'
 import { toast } from './toast'
 
 // Prefix wajib: semua project di username.github.io berbagi localStorage yang sama.
@@ -67,6 +68,14 @@ export function setNotes(update: (notes: Note[]) => Note[]): boolean {
 
 export const saveNote = (note: Note) =>
   setNotes((notes) => (notes.some((n) => n.id === note.id) ? notes.map((n) => (n.id === note.id ? note : n)) : [...notes, note]))
+
+// Data contoh tidak dihitung sebagai perubahan yang perlu dicadangkan.
+export function loadSample() {
+  if (commit({ notes: [...state.notes.filter((n) => !isSample(n)), ...makeSample(today())] })) toast('Data contoh dimuat.')
+}
+export function removeSample() {
+  if (commit({ notes: state.notes.filter((n) => !isSample(n)) })) toast('Data contoh dihapus.')
+}
 
 export function exportBackup() {
   const now = new Date()

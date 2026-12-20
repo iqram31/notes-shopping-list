@@ -56,7 +56,7 @@ main:focus-visible { outline: 0; }
 
 /* Navigasi: bawah di HP, samping di layar lebar */
 .nav { position: fixed; inset: auto 0 0; z-index: 3; display: flex; background: var(--card); border-top: 1px solid var(--line); padding-bottom: var(--safe-b); }
-.brand, .nav-add { display: none; }
+.brand, .nav-add, .nav-link.nav-guide { display: none; }
 .nav-link { flex: 1; min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: .78rem; font-weight: 600; text-decoration: none; color: var(--muted); }
 .nav-link svg { width: 24px; height: 24px; }
 .nav-link:focus-visible { outline-offset: -4px; }
@@ -105,6 +105,15 @@ a.row:focus-visible { outline-offset: -3px; border-radius: var(--radius); }
 .steps { margin: 0 0 14px; padding-left: 22px; }
 .steps li { margin-bottom: 8px; }
 .url { overflow-wrap: anywhere; }
+
+/* Panduan */
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.page-head h1 { margin: 0; }
+.guide li { padding-left: 4px; }
+.table-wrap { overflow-x: auto; margin-bottom: 4px; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: 9px 8px 9px 0; text-align: left; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-size: .8rem; }
 
 /* Struk */
 .receipt { background: var(--card); padding: 22px 18px 30px; margin-bottom: 14px; border-radius: 10px 10px 0 0;
@@ -206,6 +215,8 @@ dialog h2 { font-size: 1.25rem; }
   .nav-link { flex: none; min-height: 48px; flex-direction: row; justify-content: flex-start; gap: 12px; padding: 0 14px; border-radius: 12px; font-size: .95rem; }
   .nav-link:hover { background: color-mix(in srgb, var(--soft) 55%, transparent); }
   .nav-link[aria-current] { background: var(--soft); }
+  .nav-link.nav-guide { display: flex; }
+  .page-head .btn { display: none; }
   .nav-add { display: inline-flex; margin-top: 16px; }
   .fab { display: none; }
   main { width: 100%; max-width: 800px; padding: 36px 32px 60px; }

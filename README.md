@@ -15,6 +15,15 @@ Aplikasi web untuk mencatat belanja, membandingkan harga per toko, dan memantau 
 - Ekspor data ke file JSON dan muat kembali
 - Bisa dipasang di HP dan dipakai offline
 
+## Cara pakai
+
+1. Tekan **Catat belanja**, isi toko, tanggal, dan barangnya. Contoh: 2 botol minyak 1 liter ditulis jumlah 2, isi 1, satuan L.
+2. Catat barang yang sama di toko lain, lalu buka tab **Harga** untuk melihat mana yang termurah.
+3. Pantau pengeluaran di tab **Ringkasan**.
+4. Ekspor data secara rutin dari tab **Data**.
+
+Mau coba dulu? Tekan **Coba data contoh** di halaman awal. Panduan lengkap ada di [aplikasinya](https://iqram31.github.io/notes-shopping-list/#/panduan).
+
 ## Pasang di HP
 
 - **Android:** buka di Chrome, masuk tab **Data**, tekan badge **Download untuk Android**.

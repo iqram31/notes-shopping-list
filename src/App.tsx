@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react'
-import { ChartColumn, HardDriveDownload, Plus, ReceiptText, Tag } from 'lucide-react'
+import { ChartColumn, CircleHelp, HardDriveDownload, Plus, ReceiptText, Tag } from 'lucide-react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { href, parseHash, useHash } from './lib/router'
 import { useStore } from './lib/store'
 import { useToast } from './lib/toast'
 import { DataPage } from './pages/Data'
+import { GuidePage } from './pages/Guide'
 import { NoteFormPage } from './pages/NoteForm'
 import { NotePage, NotesPage } from './pages/Notes'
 import { PricePage, PricesPage } from './pages/Prices'
@@ -24,6 +25,7 @@ function Page({ page, arg }: { page: string; arg?: string }) {
     case 'harga': return arg ? <PricePage id={arg} /> : <PricesPage />
     case 'ringkasan': return <SummaryPage />
     case 'data': return <DataPage />
+    case 'panduan': return <GuidePage />
     default: return arg ? <NotePage id={arg} /> : <NotesPage />
   }
 }
@@ -48,10 +50,11 @@ export function App() {
         {TABS.map(({ page: p, label, Icon }) => (
           <a key={p} className="nav-link" href={href(p)} aria-current={p === page ? 'page' : undefined}><Icon aria-hidden />{label}</a>
         ))}
+        <a className="nav-link nav-guide" href={href('panduan')} aria-current={page === 'panduan' ? 'page' : undefined}><CircleHelp aria-hidden />Panduan</a>
         <a className="btn primary nav-add" href={href('baru')}><Plus aria-hidden />Catat belanja</a>
       </nav>
       <main ref={main} tabIndex={-1}><Page page={page} arg={arg} /></main>
-      {hasNotes && !editing && !arg && page !== 'data' && <a className="btn primary fab" href={href('baru')}><Plus aria-hidden />Catat belanja</a>}
+      {hasNotes && !editing && !arg && page !== 'data' && page !== 'panduan' && <a className="btn primary fab" href={href('baru')}><Plus aria-hidden />Catat belanja</a>}
       <Messages />
     </div>
   )

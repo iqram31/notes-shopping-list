@@ -3,6 +3,7 @@ import {
   makeBackup, mergeNotes, monthStats, noteEstimate, noteTotal, parseBackup, parseNumber, parseRupiah,
   priceIndex, renameItem, sanitizeNotes, shiftMonth, unitPrice, type Item, type Note,
 } from './core'
+import { makeSample } from './sample'
 
 const item = (over: Partial<Item>): Item =>
   ({ id: 'item1', name: 'Minyak', qty: 1, size: 1, unit: 'L', price: 20000, bought: true, ...over })
@@ -54,6 +55,14 @@ describe('total', () => {
     expect(noteEstimate(n)).toBe(60000)
     expect(monthStats([n], '2026-12')).toMatchObject({ total: 40000, trips: 1 })
     expect(monthStats([n], '2026-11').trips).toBe(0)
+  })
+})
+
+describe('data contoh', () => {
+  it('valid dan punya harga yang bisa dibandingkan', () => {
+    const sample = makeSample('2026-03-01')
+    expect(sanitizeNotes(sample)).toEqual(sample)
+    expect(priceIndex(sample).get('minyak goreng|L')!.stores).toHaveLength(3)
   })
 })
 
