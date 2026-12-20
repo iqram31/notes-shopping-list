@@ -5,11 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Catatan Belanja</title>
     <meta name="description" content="Catat belanja dan bandingkan harga antar toko. Data tersimpan di perangkat sendiri." />
-    <meta name="theme-color" content="#f1f5f4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f1614" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eff9f3" />
     <meta name="apple-mobile-web-app-title" content="Belanja" />
     <link rel="icon" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/icon-maskable-512.png" />
+    <script>
+      // Pasang tema sebelum halaman digambar, supaya tidak berkedip.
+      try {
+        var t = JSON.parse(localStorage.getItem('catatan-belanja:theme')) || {}
+      } catch (e) {
+        t = {}
+      }
+      document.documentElement.dataset.theme =
+        t.mode === 'dark' || (t.mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'
+      document.documentElement.dataset.color = t.color || 'mint'
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -12,6 +12,7 @@ Aplikasi web untuk mencatat belanja, membandingkan harga per toko, dan memantau 
 - Catatan belanja per toko, termasuk rencana belanja yang bisa dicentang sambil jalan
 - Perbandingan harga per satuan (per kg, L, pcs), jadi beda ukuran kemasan tetap adil
 - Ringkasan pengeluaran per bulan, per toko, dan per barang
+- Mode terang dan gelap, dengan enam pilihan warna pastel
 - Ekspor data ke file JSON dan muat kembali
 - Bisa dipasang di HP dan dipakai offline
 

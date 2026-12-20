@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CircleHelp, Download, Pencil, ReceiptText, Trash2, Upload } from 'lucide-react'
+import { Download, Pencil, ReceiptText, Trash2, Upload } from 'lucide-react'
 import { byNewest, lineTotal, monthOf, monthStats, noteEstimate, noteTotal, type Item, type Note } from '../lib/core'
 import { fmtDate, fmtMonth, num, pack, rp, today } from '../lib/format'
 import { href, replaceWith } from '../lib/router'
@@ -10,10 +10,6 @@ import { useImport } from './Import'
 import { InstallPromo } from './InstallBadges'
 import { LoadSample, SampleNotice } from './Sample'
 
-const Heading = () => (
-  <div className="page-head"><h1>Catatan belanja</h1><a className="btn small" href={href('panduan')}><CircleHelp aria-hidden />Panduan</a></div>
-)
-
 export function NotesPage() {
   const state = useStore()
   const { pick, importUi } = useImport()
@@ -22,7 +18,7 @@ export function NotesPage() {
   if (!notes.length) {
     return (
       <>
-        <Heading />
+        <h1>Catatan belanja</h1>
         <Empty icon={<ReceiptText />} title="Belum ada catatan"
           action={<div className="actions">
             <a className="btn primary" href={href('baru')}>Catat belanja pertama</a>
@@ -44,7 +40,7 @@ export function NotesPage() {
 
   return (
     <>
-      <Heading />
+      <h1>Catatan belanja</h1>
       <a className="month-panel" href={href('ringkasan')}>
         <span>Belanja {fmtMonth(month)}</span>
         <strong>{rp(stats.total)}</strong>

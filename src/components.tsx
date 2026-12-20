@@ -10,6 +10,7 @@ export function Dialog({ title, onClose, closeLabel = 'Batal', children, actions
   useEffect(() => {
     const el = ref.current!
     if (!el.open) el.showModal()
+    el.querySelector<HTMLElement>('input:checked')?.focus()
     return () => el.close()
   }, [])
   return (

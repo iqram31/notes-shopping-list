@@ -58,6 +58,9 @@ export function GuidePage() {
         </ol>
         <p className="muted">Catatan hanya tersimpan di perangkat ini, jadi ekspor secara rutin.</p>
       </Section>
+      <Section title="Mengatur tampilan">
+        <p>Tekan ikon bulan atau matahari untuk ganti mode gelap dan terang. Tekan ikon palet untuk memilih warna pastel, atau mode otomatis yang mengikuti pengaturan perangkat.</p>
+      </Section>
       <Section title="Memasang di HP">
         <p>Tekan badge sesuai perangkat. Setelah terpasang, aplikasi bisa dibuka tanpa internet.</p>
         <InstallBadges />

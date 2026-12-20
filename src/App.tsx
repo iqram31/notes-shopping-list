@@ -4,6 +4,7 @@ import { useRegisterSW } from 'virtual:pwa-register/react'
 import { href, parseHash, useHash } from './lib/router'
 import { useStore } from './lib/store'
 import { useToast } from './lib/toast'
+import { ThemeControls } from './ThemeControls'
 import { DataPage } from './pages/Data'
 import { GuidePage } from './pages/Guide'
 import { NoteFormPage } from './pages/NoteForm'
@@ -52,7 +53,15 @@ export function App() {
         ))}
         <a className="nav-link nav-guide" href={href('panduan')} aria-current={page === 'panduan' ? 'page' : undefined}><CircleHelp aria-hidden />Panduan</a>
         <a className="btn primary nav-add" href={href('baru')}><Plus aria-hidden />Catat belanja</a>
+        <div className="nav-theme"><ThemeControls /></div>
       </nav>
+      {!editing && (
+        <header className="topbar">
+          <a className="brand" href={href('catatan')}><img src={`${import.meta.env.BASE_URL}icon-192.png`} alt="" width="30" height="30" />Catatan Belanja</a>
+          <ThemeControls />
+          <a className="icon-btn" href={href('panduan')} aria-label="Panduan" title="Panduan"><CircleHelp aria-hidden /></a>
+        </header>
+      )}
       <main ref={main} tabIndex={-1}><Page page={page} arg={arg} /></main>
       {hasNotes && !editing && !arg && page !== 'data' && page !== 'panduan' && <a className="btn primary fab" href={href('baru')}><Plus aria-hidden />Catat belanja</a>}
       <Messages />
