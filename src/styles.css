@@ -94,6 +94,18 @@ a.row:focus-visible { outline-offset: -3px; border-radius: var(--radius); }
 .empty-icon svg { width: 34px; height: 34px; }
 .empty .actions { justify-content: center; margin-top: 4px; }
 
+/* Badge unduh */
+.promo { margin: 14px 0; padding: 8px 8px 16px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.promo > div:first-child { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.badges { display: flex; flex-wrap: wrap; gap: 10px; }
+.store-badge { display: inline-flex; align-items: center; gap: 12px; min-height: 54px; min-width: 158px; padding: 7px 18px 7px 14px; border: 1px solid #3d4d47; border-radius: 11px; background: #0b1512; color: #fff; font: inherit; font-size: 1.1rem; font-weight: 700; line-height: 1.15; text-align: left; cursor: pointer; }
+.store-badge:hover { background: #1b2b25; }
+.store-badge svg { width: 26px; height: 26px; color: #ffd83d; }
+.store-badge small { display: block; font-size: .72rem; font-weight: 500; }
+.steps { margin: 0 0 14px; padding-left: 22px; }
+.steps li { margin-bottom: 8px; }
+.url { overflow-wrap: anywhere; }
+
 /* Struk */
 .receipt { background: var(--card); padding: 22px 18px 30px; margin-bottom: 14px; border-radius: 10px 10px 0 0;
   --tooth: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / 16px 100%;

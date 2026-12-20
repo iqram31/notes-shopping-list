@@ -7,6 +7,7 @@ import { backupDue, exportBackup, saveNote, setNotes, useStore } from '../lib/st
 import { toast } from '../lib/toast'
 import { Back, Dialog, Empty, NotFound, RupiahInput, StoreBadge } from '../components'
 import { useImport } from './Import'
+import { InstallPromo } from './InstallBadges'
 
 export function NotesPage() {
   const state = useStore()
@@ -24,6 +25,7 @@ export function NotesPage() {
           </div>}>
           Catat belanjaan di beberapa toko, nanti kelihatan toko mana yang paling murah. Pernah ekspor data? Muat filenya di sini.
         </Empty>
+        <InstallPromo />
         {importUi}
       </>
     )
@@ -42,6 +44,7 @@ export function NotesPage() {
         <strong>{rp(stats.total)}</strong>
         <span>{stats.trips ? `${stats.trips} kali belanja di ${stats.stores.length} toko` : 'Belum ada belanja bulan ini'}</span>
       </a>
+      <InstallPromo />
       {backupDue(state) && (
         <div className="notice">
           <span>{state.changes} perubahan belum dicadangkan.</span>

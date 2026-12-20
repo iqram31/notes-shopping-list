@@ -1,7 +1,7 @@
-import { Download, Smartphone, Upload } from 'lucide-react'
-import { install, useInstallState } from '../lib/install'
+import { Download, Upload } from 'lucide-react'
 import { exportBackup, useStore } from '../lib/store'
 import { useImport } from './Import'
+import { InstallBadges } from './InstallBadges'
 
 export function DataPage() {
   const { notes, changes, lastBackup } = useStore()
@@ -24,31 +24,8 @@ export function DataPage() {
         </div>
         <p className="muted">Simpan filenya di luar browser, misalnya di Google Drive.</p>
       </section>
-      <section className="panel"><h2>Pasang di HP</h2><InstallGuide /></section>
+      <section className="panel"><h2>Download aplikasi</h2><p>Pasang ke layar utama, lalu buka seperti aplikasi biasa, termasuk saat offline.</p><InstallBadges /></section>
       {importUi}
     </>
   )
-}
-
-function InstallGuide() {
-  switch (useInstallState()) {
-    case 'installed':
-      return <p>Aplikasi sudah terpasang dan bisa dibuka tanpa internet.</p>
-    case 'ready':
-      return (
-        <>
-          <p>Pasang ke layar utama, lalu buka seperti aplikasi biasa, termasuk saat offline.</p>
-          <button type="button" className="btn primary" onClick={() => void install()}><Smartphone aria-hidden />Pasang aplikasi</button>
-        </>
-      )
-    case 'ios':
-      return (
-        <>
-          <p>Di Safari, tekan tombol Bagikan, lalu pilih <b>Tambahkan ke Layar Utama</b>.</p>
-          <p className="muted">Sudah punya catatan? Ekspor dulu, karena data di Safari bisa tidak ikut ke aplikasi yang dipasang.</p>
-        </>
-      )
-    default:
-      return <p>Buka halaman ini di Chrome HP, tekan menu titik tiga, lalu pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</p>
-  }
 }

@@ -9,8 +9,10 @@ let installed =
 const isIOS =
   /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 
-export type InstallState = 'installed' | 'ready' | 'ios' | 'manual'
-const current = (): InstallState => (installed ? 'installed' : promptEvent ? 'ready' : isIOS ? 'ios' : 'manual')
+export const platform = isIOS ? 'ios' : /Android/.test(navigator.userAgent) ? 'android' : 'desktop'
+
+export type InstallState = 'installed' | 'ready' | 'manual'
+const current = (): InstallState => (installed ? 'installed' : promptEvent ? 'ready' : 'manual')
 
 const listeners = new Set<() => void>()
 const notify = () => listeners.forEach((l) => l())

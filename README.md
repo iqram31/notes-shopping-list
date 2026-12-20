@@ -2,6 +2,9 @@
 
 Aplikasi web untuk mencatat belanja, membandingkan harga per toko, dan memantau pengeluaran bulanan. Tanpa server dan tanpa database: data tersimpan di browser (localStorage).
 
+[![Download untuk Android](https://img.shields.io/badge/Download-Android-08704a?style=for-the-badge&logo=android&logoColor=white)](https://iqram31.github.io/notes-shopping-list/)
+[![Download untuk iPhone](https://img.shields.io/badge/Download-iPhone-08704a?style=for-the-badge&logo=apple&logoColor=white)](https://iqram31.github.io/notes-shopping-list/)
+
 **Buka aplikasinya:** https://iqram31.github.io/notes-shopping-list/
 
 ## Fitur
@@ -14,7 +17,7 @@ Aplikasi web untuk mencatat belanja, membandingkan harga per toko, dan memantau 
 
 ## Pasang di HP
 
-- **Android:** buka di Chrome, masuk tab **Data**, tekan **Pasang aplikasi**.
+- **Android:** buka di Chrome, masuk tab **Data**, tekan badge **Download untuk Android**.
 - **iPhone:** buka di Safari, tekan **Bagikan**, lalu **Tambahkan ke Layar Utama**.
 
 ## Cadangan data
