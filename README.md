@@ -31,4 +31,4 @@ npm run typecheck
 npm run build      # hasil di dist/
 ```
 
-Dibuat dengan React, TypeScript, dan Vite. Setiap push ke `main` dites, di-build, lalu dipublikasikan ke branch `gh-pages` oleh GitHub Actions.
+Dibuat dengan React, TypeScript, dan Vite. Setiap push ke `main` dites, di-build, lalu dipublikasikan ke GitHub Pages oleh GitHub Actions.
